@@ -1,0 +1,33 @@
+{
+  "name": "auction-room",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n convex,web \"convex dev\" \"vite --host\"",
+    "dev:web": "vite --host",
+    "dev:convex": "convex dev",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc -b && tsc -p convex --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "convex": "^1.52.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.6"
+  },
+  "devDependencies": {
+    "@edge-runtime/vm": "^5.0.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^6.4.0",
+    "concurrently": "^10.1.0",
+    "convex-test": "^0.0.76",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
