@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mockup 2: Auction house catalogue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: oklch(0.965 0.014 85);
+    --paper-2: oklch(0.93 0.02 82);
+    --ink: oklch(0.23 0.02 60);
+    --mute: oklch(0.5 0.02 60);
+    --rule: oklch(0.82 0.02 75);
+    --ox: oklch(0.46 0.14 25);
+    --mmv: oklch(0.5 0.15 262);
+    --ccy: oklch(0.72 0.14 85);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: "Instrument Sans", system-ui, sans-serif; color: var(--ink); }
+  .phone { max-width: 390px; margin: 0 auto; background: var(--paper); border-radius: 28px; overflow: hidden; padding: 0 20px; }
+  .serif { font-family: Fraunces, Georgia, serif; }
+  .top { display: flex; justify-content: space-between; padding: 18px 0 12px; font-size: 12px; color: var(--mute); border-bottom: 1px solid var(--ink); }
+  .top b { color: var(--ink); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+  .lotno { display: flex; align-items: baseline; gap: 12px; padding-top: 18px; }
+  .lotno .n { font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: var(--ox); font-weight: 600; }
+  .lotno .s { font-size: 12px; color: var(--mute); }
+  .plate { display: grid; grid-template-columns: 1fr 104px; gap: 14px; align-items: end; padding: 10px 0 16px; border-bottom: 1px solid var(--rule); }
+  .name { font-size: 42px; line-height: .98; font-weight: 600; letter-spacing: -.01em; }
+  .desc { margin-top: 8px; font-size: 13px; color: var(--mute); line-height: 1.45; }
+  .portrait { width: 104px; height: 130px; background: var(--paper-2); border: 1px solid var(--rule); display: grid; place-items: end center; position: relative; }
+  .portrait span { position: absolute; top: 6px; left: 0; right: 0; text-align: center; font-size: 9px; color: var(--mute); }
+  .est { display: flex; justify-content: space-between; padding: 12px 0; font-size: 13px; border-bottom: 1px solid var(--rule); }
+  .est .l { color: var(--mute); }
+  .est .v { font-family: Fraunces; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .bidblock { padding: 22px 0 6px; }
+  .bidblock .l { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+  .bid { font-size: 72px; font-weight: 800; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums lining-nums; }
+  .bid small { font-size: 26px; font-weight: 400; letter-spacing: 0; }
+  .with { display: flex; align-items: center; gap: 8px; font-size: 15px; margin-top: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .going { margin: 18px 0 0; font-family: Fraunces; font-style: italic; font-size: 22px; color: var(--ox); }
+  .hair { height: 2px; background: var(--rule); margin-top: 10px; position: relative; }
+  .hair i { position: absolute; inset: 0 30% 0 0; background: var(--ink); }
+  .secs { display: flex; justify-content: space-between; font-size: 11px; color: var(--mute); margin-top: 6px; font-variant-numeric: tabular-nums; }
+  table { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 13px; }
+  th { text-align: left; font-weight: 500; color: var(--mute); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; padding-bottom: 6px; border-bottom: 1px solid var(--ink); }
+  td { padding: 9px 0; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+  td.num, th.num { text-align: right; }
+  .paddle-no { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--ink); font-size: 11px; font-weight: 600; margin-right: 8px; }
+  .me td { font-weight: 600; }
+  .act { display: flex; align-items: center; gap: 14px; padding: 20px 0 22px; }
+  .pass { background: none; border: 0; font: inherit; font-size: 14px; text-decoration: underline; color: var(--mute); }
+  .paddle { flex: 1; display: flex; align-items: center; gap: 14px; background: var(--ink); color: var(--paper); border: 0; border-radius: 999px; padding: 8px 22px 8px 8px; text-align: left; }
+  .paddle .disc { width: 56px; height: 56px; border-radius: 50%; background: var(--paper); color: var(--ink); display: grid; place-items: center; font-family: Fraunces; font-weight: 800; font-size: 24px; }
+  .paddle .t { font-family: Fraunces; font-size: 22px; font-weight: 600; line-height: 1.05; }
+  .paddle .s { font-size: 12px; opacity: .7; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="top"><b>Paddle Up</b><span>Room K7QX2M · Evening sale</span></div>
+  <div class="lotno"><span class="n">Lot 14</span><span class="s">of 65 · Marquee</span></div>
+  <div class="plate">
+    <div>
+      <h1 class="name serif">Jasprit Bumrah</h1>
+      <p class="desc">Right-arm fast. India. Rated 97, the strongest death bowler in this sale.</p>
+    </div>
+    <div class="portrait"><span>portrait slot</span>
+      <svg width="80" height="100" viewBox="0 0 80 100" aria-hidden="true"><circle cx="40" cy="34" r="20" fill="oklch(0.84 0.02 80)"/><path d="M4 100c2-30 17-44 36-44s34 14 36 44z" fill="oklch(0.84 0.02 80)"/></svg>
+    </div>
+  </div>
+  <div class="est"><span class="l">Estimate</span><span class="v">₹12.75 to 17.25 cr</span></div>
+  <div class="est"><span class="l">Reserve (base)</span><span class="v">₹2 cr</span></div>
+  <div class="bidblock">
+    <div class="l">Current bid</div>
+    <div class="bid serif">₹14.50<small> cr</small></div>
+    <div class="with"><span class="dot" style="background:var(--mmv)"></span>With paddle 3, Mumbai Mavericks</div>
+    <p class="going">Fair warning, going once…</p>
+    <div class="hair"><i></i></div>
+    <div class="secs"><span>Chennai Cyclones to answer</span><span>7 s</span></div>
+  </div>
+  <table>
+    <thead><tr><th>Bidder</th><th class="num">Purse</th><th class="num">Squad</th></tr></thead>
+    <tbody>
+      <tr class="me"><td><span class="paddle-no">3</span>Mumbai Mavericks (you)</td><td class="num">₹41.5 cr</td><td class="num">6/15</td></tr>
+      <tr><td><span class="paddle-no">7</span>Chennai Cyclones</td><td class="num">₹38 cr</td><td class="num">7/15</td></tr>
+      <tr><td><span class="paddle-no">9</span>Bengaluru Blazers</td><td class="num">₹52 cr</td><td class="num">5/15</td></tr>
+    </tbody>
+  </table>
+  <div class="act">
+    <button class="pass">Pass</button>
+    <button class="paddle"><span class="disc">3</span><span><span class="t">You hold the bid</span><br/><span class="s">Raise opens if Chennai answers</span></span></button>
+  </div>
+</div>
+</body>
+</html>

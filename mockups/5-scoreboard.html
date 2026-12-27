@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mockup 5: Heritage scoreboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Oswald:wght@500;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  /* A manual cricket ground scoreboard: painted green board, white number tiles hung on hooks. */
+  :root {
+    --board: oklch(0.33 0.06 155);
+    --board-2: oklch(0.28 0.055 155);
+    --paint: oklch(0.95 0.02 95);
+    --paint-mute: oklch(0.86 0.03 120);
+    --tile: oklch(0.96 0.012 95);
+    --tile-ink: oklch(0.2 0.02 150);
+    --slot: oklch(0.2 0.03 155);
+    --brass: oklch(0.78 0.12 80);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: "Work Sans", system-ui, sans-serif; color: var(--paint); }
+  .phone { max-width: 390px; margin: 0 auto; background: var(--board); border-radius: 28px; overflow: hidden; padding: 16px 16px 18px; }
+  .slab { font-family: "Zilla Slab", serif; text-transform: uppercase; letter-spacing: .08em; }
+  .head { text-align: center; border-bottom: 2px solid var(--paint); padding-bottom: 10px; }
+  .head .t { font-size: 22px; font-weight: 700; }
+  .head .s { font-size: 11px; color: var(--paint-mute); margin-top: 2px; letter-spacing: .12em; text-transform: uppercase; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid oklch(0.95 0.02 95 / .18); }
+  .row .k { font-size: 13px; font-weight: 700; }
+  .tiles { display: flex; gap: 3px; background: var(--slot); padding: 3px; border-radius: 4px; }
+  .tl { min-width: 24px; height: 34px; background: var(--tile); color: var(--tile-ink); display: grid; place-items: center; font-family: Oswald, sans-serif; font-weight: 700; font-size: 24px; border-radius: 2px; padding: 0 3px; position: relative; }
+  .tl::after { content: ""; position: absolute; left: 2px; right: 2px; top: 50%; height: 1px; background: oklch(0.2 0.02 150 / .12); }
+  .tl.dot { min-width: 10px; }
+  .big .tl { min-width: 40px; height: 58px; font-size: 44px; }
+  .big .tl.dot { min-width: 14px; }
+  .word .tl { font-size: 18px; min-width: 22px; }
+  .player { padding: 14px 0 12px; border-bottom: 1px solid oklch(0.95 0.02 95 / .18); display: flex; gap: 12px; align-items: center; }
+  .frame { width: 64px; height: 76px; background: var(--board-2); border: 2px solid var(--paint); display: grid; place-items: end center; flex: 0 0 auto; }
+  .player .n { font-family: "Zilla Slab"; font-size: 26px; font-weight: 700; line-height: 1; text-transform: uppercase; }
+  .player .s { font-size: 12px; color: var(--paint-mute); margin-top: 4px; }
+  .lamp { display: flex; gap: 6px; align-items: center; font-size: 11px; color: var(--paint-mute); letter-spacing: .1em; text-transform: uppercase; }
+  .lamp i { width: 12px; height: 12px; border-radius: 50%; background: var(--slot); border: 1px solid oklch(0.95 0.02 95 / .3); }
+  .lamp i.on { background: var(--brass); box-shadow: 0 0 10px var(--brass); }
+  .teams { margin-top: 12px; display: grid; grid-template-columns: 1fr auto auto; gap: 6px 10px; align-items: center; font-size: 13px; }
+  .teams .h { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--paint-mute); }
+  .teams .nm { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+  .teams .sw { width: 10px; height: 10px; border-radius: 2px; }
+  .teams .num { font-family: Oswald; font-size: 17px; text-align: right; font-variant-numeric: tabular-nums; }
+  .act { display: flex; gap: 8px; margin-top: 16px; }
+  .act button { border: 0; font: inherit; border-radius: 6px; }
+  .pass { background: transparent; color: var(--paint); border: 2px solid var(--paint) !important; padding: 0 18px; font-family: "Zilla Slab"; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+  .go { flex: 1; background: var(--tile); color: var(--tile-ink); padding: 12px; font-family: "Zilla Slab"; font-size: 20px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; box-shadow: 0 3px 0 var(--slot); }
+  .go small { display: block; font-family: "Work Sans"; text-transform: none; letter-spacing: 0; font-size: 11px; font-weight: 500; opacity: .7; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="head"><div class="t slab">Paddle Up Ground</div><div class="s">Auction board · Room K7QX2M</div></div>
+  <div class="row"><span class="k slab">Lot</span><span class="tiles"><span class="tl">1</span><span class="tl">4</span></span><span class="k slab">of</span><span class="tiles"><span class="tl">6</span><span class="tl">5</span></span></div>
+  <div class="player">
+    <div class="frame"><svg width="56" height="62" viewBox="0 0 56 62" aria-hidden="true"><circle cx="28" cy="20" r="13" fill="oklch(0.95 0.02 95 / .3)"/><path d="M2 62c1-20 12-29 26-29s25 9 26 29z" fill="oklch(0.95 0.02 95 / .3)"/></svg></div>
+    <div><div class="n">J. Bumrah</div><div class="s">Fast bowler · India · rated 97<br/>Base ₹2cr · fair ₹12.75 to 17.25cr</div></div>
+  </div>
+  <div class="row"><span class="k slab">Bid ₹ cr</span><span class="tiles big"><span class="tl">1</span><span class="tl">4</span><span class="tl dot">.</span><span class="tl">5</span><span class="tl">0</span></span></div>
+  <div class="row"><span class="k slab">With</span><span class="tiles word"><span class="tl">M</span><span class="tl">M</span><span class="tl">V</span></span><span class="k slab">Clock</span><span class="tiles"><span class="tl">0</span><span class="tl">7</span></span></div>
+  <div class="row"><span class="lamp"><i class="on"></i>Going once</span><span class="lamp"><i></i>Going twice</span><span class="lamp"><i></i>Sold</span></div>
+  <div class="teams">
+    <span class="h">Franchise</span><span class="h">Purse</span><span class="h">Squad</span>
+    <span class="nm"><span class="sw" style="background:oklch(0.55 0.19 262)"></span>Mumbai Mavericks (you)</span><span class="num">41.5</span><span class="num">6</span>
+    <span class="nm"><span class="sw" style="background:oklch(0.84 0.16 90)"></span>Chennai Cyclones · to answer</span><span class="num">38.0</span><span class="num">7</span>
+    <span class="nm"><span class="sw" style="background:oklch(0.62 0.2 25)"></span>Bengaluru Blazers</span><span class="num">52.0</span><span class="num">5</span>
+  </div>
+  <div class="act">
+    <button class="pass">Pass</button>
+    <button class="go">You hold the bid<small>Raise unlocks if Chennai answers</small></button>
+  </div>
+</div>
+</body>
+</html>
